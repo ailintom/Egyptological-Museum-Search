@@ -458,7 +458,7 @@ if ($helpmode == "aliases") {
     }
     $accno = trim(str_ireplace($mus, '', $accno)); // removes the name of the museum from the searched string in case the user has entered it twice
     /*     * *********************** MMA  */
-    if ($mus === 'MMA') {
+    if (strcasecmp($mus, 'MMA') == 0) {
         $accno = preg_replace('/(\d)[-\s\/]+(?=\d)/', '$1.', $accno); //replace separators between digits with dots
         $accno = preg_replace('/(?<=\d)\s+(?=\D)/', '', $accno); //remove spaces between the number and the extension
         if (preg_match("/^\d\.\d.*/", $accno)) {
@@ -498,12 +498,12 @@ if ($helpmode == "aliases") {
             }
         }
         $accno = rawurlencode($accno);
-    } elseif ($mus === 'Berlin') {
+    } elseif (strcasecmp($mus, 'Berlin') == 0) {
         if (is_numeric(substr($accno, 0, 1))) {
             $accno = "ÄM " . $accno;
         }
         $accno = urlencode($accno);
-    } elseif ($mus === 'Fitzwilliam') {
+    } elseif (strcasecmp($mus, 'Fitzwilliam') == 0) {
         $accno = str_replace(" ", ".", $accno);
         $url = "http://data.fitzmuseum.cam.ac.uk/api/?query=ObjectNumber:" . $accno;
         $response = downloadmusjson($url);
